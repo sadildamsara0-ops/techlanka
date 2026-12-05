@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse smartphone brands and open Sri Lankan retailer websites to check live prices, availability and delivery options."><title>Buy Phones in Sri Lanka | TechLanka</title><style>
+:root{--navy:#071426;--navy2:#102b4d;--blue:#2478ff;--cyan:#37d4e8;--ink:#17243a;--muted:#65748b;--bg:#f4f7fb;--line:#e5ebf3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,92%);margin:auto}
+header{background:var(--navy);color:#fff}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{font-size:1.45rem;font-weight:850}.brand span{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.92rem;color:#d6e1f2}nav a:hover{color:var(--cyan)}
+.hero{background:radial-gradient(circle at 85% 10%,#1b5ab4,transparent 35%),linear-gradient(120deg,#071426,#102c50);color:white;padding:55px 0}.eyebrow{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:12px 0} .hero p{color:#c9d8ec;max-width:720px}
+main{padding:42px 0}.section-head{margin-bottom:22px}.section-head h2{margin:0;font-size:1.8rem}.section-head p{color:var(--muted);margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #1a34500a}.visual{height:145px;display:grid;place-items:center;color:white;font-size:2.6rem;background:linear-gradient(135deg,#124f9b,#28b6d5)}.v2{background:linear-gradient(135deg,#4a3c9b,#9b63d9)}.v3{background:linear-gradient(135deg,#0c776b,#4ac5a4)}.v4{background:linear-gradient(135deg,#a34d23,#e6a33c)}.body{padding:18px}.body h3{margin:5px 0 8px}.body p{color:var(--muted);font-size:.92rem}.btn{display:inline-block;background:var(--blue);color:#fff;padding:10px 15px;border-radius:9px;font-weight:750;margin:5px 5px 5px 0}.btn.alt{background:#e8f1ff;color:#1558b6}.store{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px;background:white;border:1px solid var(--line);border-radius:13px;margin:12px 0}.store p{margin:3px 0;color:var(--muted);font-size:.9rem}.note{background:#fff8e7;border:1px solid #f2dfae;border-radius:12px;padding:16px;margin:22px 0;color:#71551b}.compare{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}.compare th,.compare td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}.compare th{background:#eaf1fb}footer{background:#06101e;color:#b9c8dc;padding:25px 0;margin-top:45px;font-size:.9rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.nav{padding:12px 0}nav{gap:12px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.store{align-items:flex-start;flex-direction:column}}
+
+.finder{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:28px 0;box-shadow:0 10px 28px #1a34500a}
+.finder h2{margin:0 0 5px}.finder-intro{color:var(--muted);margin:0 0 17px}
+.finder-controls{display:grid;grid-template-columns:2fr 1fr 2fr;gap:14px;align-items:end}
+.finder label{display:block;font-size:.82rem;font-weight:800;margin-bottom:7px;color:#34445d}
+.finder input[type=search],.finder select{width:100%;padding:12px 13px;border:1px solid #d7e0ec;border-radius:10px;background:#fbfdff;color:var(--ink);font:inherit;min-height:46px}
+.budget-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.88rem}
+.finder input[type=range]{width:100%;accent-color:var(--blue);margin:13px 0 0}
+.finder-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.finder-count{font-weight:800;color:#1764d4}.reset-filter{border:0;background:#e8f1ff;color:#1558b6;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}
+.phone-results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 34px}
+.phone-result{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 7px 20px #1a345009}
+.phone-result .result-brand{font-size:.72rem;font-weight:850;letter-spacing:1px;color:#1764d4;text-transform:uppercase}
+.phone-result h3{margin:5px 0 4px;font-size:1.08rem}.phone-result p{color:var(--muted);font-size:.88rem;margin:6px 0 13px}
+.phone-result .result-price{font-weight:850;font-size:1.05rem;color:#102b4d}
+.phone-result .btn{margin-top:12px}.no-results{grid-column:1/-1;background:#fff;border:1px dashed #bdc9d9;border-radius:14px;padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.finder-controls{grid-template-columns:1fr 1fr}.finder-controls .budget-control{grid-column:1/-1}.phone-results{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.finder-controls,.phone-results{grid-template-columns:1fr}.finder-controls .budget-control{grid-column:auto}}
+
+
+.phone-result .result-image{height:165px;background:#f7f9fc;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:10px;margin-bottom:13px;overflow:hidden}
+.phone-result .result-image img{width:100%;height:100%;object-fit:contain;display:block}
+
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html">Tech<span>Lanka</span></a><nav>
+<a href="index.html">Home</a><a href="shop.html">Buy Phones</a><a href="samsung.html">Samsung</a><a href="iphone.html">iPhone</a><a href="infinix.html">Infinix</a><a href="compare.html">Compare</a><a href="stores.html">Stores</a>
+</nav></div></header>
+
+<section class="hero"><div class="wrap"><div class="eyebrow">SHOP SMARTER</div><h1>Buy Phones in Sri Lanka</h1><p>Browse smartphone brands and open Sri Lankan retailer websites to check live prices, availability and delivery options.</p></div></section>
+<main class="wrap">
+
+<section class="finder" aria-labelledby="finder-title">
+  <h2 id="finder-title">Find your phone</h2>
+  <p class="finder-intro">Search by model, choose a brand and set your maximum budget in Sri Lankan rupees.</p>
+  <div class="finder-controls">
+    <div>
+      <label for="phone-search">Search phones</label>
+      <input id="phone-search" type="search" placeholder="e.g. Galaxy A17, iPhone 16, Infinix..." autocomplete="off">
+    </div>
+    <div>
+      <label for="brand-filter">Brand</label>
+      <select id="brand-filter">
+        <option value="all">All brands</option>
+        <option value="Samsung">Samsung</option>
+        <option value="Apple">Apple iPhone</option>
+        <option value="Infinix">Infinix</option>
+      </select>
+    </div>
+    <div class="budget-control">
+      <div class="budget-line"><label for="budget-filter">Maximum budget</label><strong id="budget-value">LKR 350,000</strong></div>
+      <input id="budget-filter" type="range" min="40000" max="350000" step="5000" value="350000">
+    </div>
+  </div>
+  <div class="finder-actions">
+    <span class="finder-count" id="result-count" aria-live="polite">Showing 9 phones</span>
+    <button class="reset-filter" id="reset-filters" type="button">Reset filters</button>
+  </div>
+</section>
+<div class="phone-results" id="phone-results">
+  <article class="phone-result" data-brand="Samsung" data-price="45900" data-name="Samsung Galaxy A07 4G"><div class="result-image"><img src="https://www.samsungstoretunisie.tn/4443-large_default/samsung-galaxy-a07-4g-4go-64go-prix-tunisie.jpg" alt="Samsung Galaxy A07 4G, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Samsung</div><h3>Galaxy A07 4G</h3><div class="result-price">Approx. LKR 42,500–45,900</div><p>Helio G99 · 6.7-inch display · 50MP camera</p><a class="btn" href="samsung.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Samsung" data-price="94900" data-name="Samsung Galaxy A17 5G"><div class="result-image"><img src="https://media2.nbb-cdn.de/images/products/Galaxy-A17-5G-Blau-Front-Back_ddd0.png" alt="Samsung Galaxy A17 5G, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Samsung</div><h3>Galaxy A17 5G</h3><div class="result-price">Approx. LKR 79,990–94,900</div><p>Super AMOLED · Exynos 1330 · 5G</p><a class="btn" href="samsung.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Samsung" data-price="85000" data-name="Samsung Galaxy A36 5G"><div class="result-image"><img src="https://gangaelectronica.es/712319-large_default/smartphone-samsung-galaxy-a36-6gb-128gb-6-7-5g-negro.jpg" alt="Samsung Galaxy A36 5G, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Samsung</div><h3>Galaxy A36 5G</h3><div class="result-price">From approx. LKR 85,000</div><p>120Hz AMOLED · Snapdragon 6 Gen 3 · IP67</p><a class="btn" href="samsung.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Apple" data-price="221900" data-name="Apple iPhone 15"><div class="result-image"><img src="https://i.ebayimg.com/images/g/h~wAAOSwpaZnP5vO/s-l1600.jpg" alt="Apple iPhone 15, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Apple iPhone</div><h3>iPhone 15</h3><div class="result-price">From approx. LKR 221,900</div><p>A16 Bionic · OLED · 48MP main camera</p><a class="btn" href="iphone.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Apple" data-price="259000" data-name="Apple iPhone 16"><div class="result-image"><img src="https://www.costco.com.tw/medias/sys_master/images/h77/h1c/274498548203550.jpg" alt="Apple iPhone 16, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Apple iPhone</div><h3>iPhone 16</h3><div class="result-price">From approx. LKR 259,000</div><p>A18 chip · OLED · Camera Control</p><a class="btn" href="iphone.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Apple" data-price="308990" data-name="Apple iPhone 17"><div class="result-image"><img src="https://www.istore.co.za/media/catalog/product/cache/2241381b38f9c5524d34c4c939d65433/i/p/iphone_17_lavender_pdp_image_position_1__wwen.jpg" alt="Apple iPhone 17, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Apple iPhone</div><h3>iPhone 17</h3><div class="result-price">From approx. LKR 308,990</div><p>A19 chip · 120Hz OLED · 48MP cameras</p><a class="btn" href="iphone.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Infinix" data-price="54999" data-name="Infinix HOT 60i"><div class="result-image"><img src="https://mobileplanet.ua/uploads/product/2025-9-15/infinix-hot-60i-8-256gb-meadow-green-489-354702.webp" alt="Infinix HOT 60i, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Infinix</div><h3>HOT 60i</h3><div class="result-price">Approx. LKR 54,999</div><p>120Hz display · Helio G81 Ultimate · 45W</p><a class="btn" href="infinix.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Infinix" data-price="139999" data-name="Infinix NOTE 60"><div class="result-image"><img src="https://cdn2.37left.lk/images/infinix-note-60-8gb-ram-256gb-jPRgc4_4Z_rq.webp" alt="Infinix NOTE 60, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Infinix</div><h3>NOTE 60</h3><div class="result-price">Approx. LKR 139,999</div><p>144Hz AMOLED · Dimensity 7400 Ultimate</p><a class="btn" href="infinix.html">View specifications</a>
+  </article>
+  <article class="phone-result" data-brand="Infinix" data-price="169999" data-name="Infinix NOTE 60 Pro"><div class="result-image"><img src="https://www.kimstore.com/cdn/shop/files/KimstoreInfinixNote60ProBrown_1.png?v=1777363996&width=1080" alt="Infinix NOTE 60 Pro, front and rear views" loading="lazy" decoding="async"></div>
+    <div class="result-brand">Infinix</div><h3>NOTE 60 Pro</h3><div class="result-price">Approx. LKR 169,999</div><p>144Hz AMOLED · Snapdragon 7s Gen 4 · 90W</p><a class="btn" href="infinix.html">View specifications</a>
+  </article>
+</div>
+<script>
+(function(){
+  const search=document.getElementById('phone-search');
+  const brand=document.getElementById('brand-filter');
+  const budget=document.getElementById('budget-filter');
+  const budgetValue=document.getElementById('budget-value');
+  const cards=[...document.querySelectorAll('.phone-result')];
+  const count=document.getElementById('result-count');
+  const money=n=>'LKR '+Number(n).toLocaleString('en-LK');
+  function filterPhones(){
+    const term=search.value.trim().toLowerCase();
+    const selected=brand.value;
+    const max=Number(budget.value);
+    let shown=0;
+    cards.forEach(card=>{
+      const matchesText=card.dataset.name.toLowerCase().includes(term);
+      const matchesBrand=selected==='all'||card.dataset.brand===selected;
+      const matchesBudget=Number(card.dataset.price)<=max;
+      const visible=matchesText&&matchesBrand&&matchesBudget;
+      card.hidden=!visible;
+      if(visible) shown++;
+    });
+    budgetValue.textContent=money(max);
+    count.textContent='Showing '+shown+' of '+cards.length+' phones';
+  }
+  search.addEventListener('input',filterPhones);
+  brand.addEventListener('change',filterPhones);
+  budget.addEventListener('input',filterPhones);
+  document.getElementById('reset-filters').addEventListener('click',()=>{
+    search.value='';brand.value='all';budget.value='350000';filterPhones();search.focus();
+  });
+  const params=new URLSearchParams(location.search);
+  if(params.get('q')) search.value=params.get('q');
+  filterPhones();
+})();
+</script>
+
+<div class="section-head"><h2>Shop by brand</h2><p>Browse phone collections and check current prices on Sri Lankan retailer websites.</p></div>
+<div class="grid">
+ <article class="card"><div class="visual">SAMSUNG</div><div class="body"><h3>Samsung Galaxy</h3><p>Browse Galaxy A-series and other Samsung phones. Check model, storage, warranty and stock on the seller's website.</p><a class="btn" href="samsung.html">View Samsung specs</a></div></article>
+ <article class="card"><div class="visual v2">iPhone</div><div class="body"><h3>Apple iPhones</h3><p>Explore iPhone listings and compare storage options, condition and warranty before buying.</p><a class="btn" href="iphone.html">View iPhone specs</a></div></article>
+ <article class="card"><div class="visual v3">INFINIX</div><div class="body"><h3>Infinix</h3><p>Browse Infinix smartphone ranges and check current availability in Sri Lanka.</p><a class="btn" href="infinix.html">View Infinix specs</a></div></article>
+</div>
+<div class="note"><strong>Buying safely:</strong> Prices and stock can change. Confirm the final price, sealed-box condition, TRCSL approval where applicable, warranty provider, return policy and delivery terms directly with the retailer. Ask a parent or guardian to help with online purchases.</div>
+<h2>Popular Sri Lankan phone retailers</h2>
+<p>Use these links to view current listings. TechLanka does not process orders or guarantee a retailer's stock.</p>
+<div class="store"><div><strong>Singer Sri Lanka</strong><p>Mobile phones from multiple brands; product prices and availability shown on its website.</p></div><a class="btn" href="https://www.singersl.com/products/electronics/mobile-phones" target="_blank" rel="noopener">Browse phones ↗</a></div>
+<div class="store"><div><strong>Mobilink</strong><p>Online smartphone and accessories catalogue with Sri Lankan rupee listings.</p></div><a class="btn" href="https://www.mobilink.lk/" target="_blank" rel="noopener">Visit Mobilink ↗</a></div>
+<div class="store"><div><strong>The Galaxy Store</strong><p>Smartphone collections including Samsung and Redmi listings.</p></div><a class="btn" href="https://thegalaxystore.lk/pages/smartphones" target="_blank" rel="noopener">Browse smartphones ↗</a></div>
+<div class="store"><div><strong>Walk & Talk</strong><p>Phones and accessories with online ordering and delivery information.</p></div><a class="btn" href="https://www.wt.lk/" target="_blank" rel="noopener">Visit Walk & Talk ↗</a></div>
+<div class="store"><div><strong>MTEL</strong><p>Phones and technology products from a Colombo-based retailer.</p></div><a class="btn" href="https://www.mtel.lk/" target="_blank" rel="noopener">Visit MTEL ↗</a></div>
+</main>
+<footer><div class="wrap">© 2026 TechLanka · Independent technology guide. We are not the seller; purchases happen on retailer websites.</div></footer>
+</body></html>
